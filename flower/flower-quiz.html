@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Flower Language · Soul Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap');
+
+:root {
+  --bg:       #f7f2ed;
+  --bg2:      #ede6de;
+  --ink:      #221810;
+  --ink2:     #5a4840;
+  --ink3:     #988070;
+  --rose:     #9a3a58;
+  --rose-lt:  #e8b0c0;
+  --gold:     #a07030;
+  --gold-lt:  #d4b070;
+  --pure-bg:  #daeaf8;
+  --pure-bdr: #5a9ac8;
+  --pure-ink: #1a3a60;
+  --lay-bg:   #f5dce8;
+  --lay-bdr:  #c87898;
+  --lay-ink:  #601030;
+  --card-h:   #ede5dc;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  font-family:'Jost',sans-serif;
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ── SCREENS ──────────────────────────────── */
+.screen { display:none; min-height:100vh; }
+.screen.active { display:flex; flex-direction:column; }
+
+/* ── INTRO ────────────────────────────────── */
+#intro {
+  align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  background:linear-gradient(155deg,#faf5f0 0%,#f0e6da 60%,#e8d8cc 100%);
+}
+.intro-deco { position:absolute; inset:0; pointer-events:none; }
+.intro-deco span { position:absolute; border-radius:50%; }
+.intro-deco .d1 { width:600px;height:600px;top:-150px;left:-150px;
+  background:radial-gradient(circle,rgba(210,160,180,.22) 0%,transparent 70%); }
+.intro-deco .d2 { width:400px;height:400px;bottom:-80px;right:-60px;
+  background:radial-gradient(circle,rgba(160,200,230,.2) 0%,transparent 70%); }
+.intro-deco .d3 { width:300px;height:300px;top:30%;right:10%;
+  background:radial-gradient(circle,rgba(210,180,140,.15) 0%,transparent 70%); }
+
+.intro-content {
+  position:relative; z-index:1;
+  text-align:center; padding:60px 40px; max-width:580px;
+}
+.eyebrow-sm {
+  font-size:.62rem; letter-spacing:.46em; text-transform:uppercase;
+  color:var(--rose); margin-bottom:26px;
+  opacity:0; animation:fadeUp .8s .2s forwards;
+}
+.intro-title {
+  font-family:'Cormorant Garamond',serif; font-weight:400;
+  font-size:clamp(3rem,6vw,5rem); line-height:1.06; letter-spacing:.02em;
+  color:var(--ink); margin-bottom:28px;
+  opacity:0; animation:fadeUp .9s .38s forwards;
+}
+.intro-title em { font-style:italic; color:var(--rose); }
+.intro-desc {
+  font-size:.88rem; line-height:1.9; color:var(--ink2); font-weight:300;
+  margin-bottom:48px; letter-spacing:.02em;
+  opacity:0; animation:fadeUp .9s .55s forwards;
+}
+.btn-primary {
+  display:inline-block; padding:15px 50px;
+  border:1.5px solid var(--gold); background:transparent;
+  font-family:'Jost',sans-serif; font-size:.7rem;
+  letter-spacing:.32em; text-transform:uppercase;
+  color:var(--gold); cursor:pointer;
+  transition:background .3s,color .3s;
+  opacity:0; animation:fadeUp .9s .72s forwards;
+}
+.btn-primary:hover { background:var(--gold); color:white; }
+.intro-note {
+  margin-top:22px; font-size:.62rem; letter-spacing:.18em; color:var(--ink3);
+  opacity:0; animation:fadeUp .9s .9s forwards;
+}
+
+/* ── PART TRANSITION SCREEN ───────────────── */
+#part-break {
+  align-items:center; justify-content:center;
+  background:linear-gradient(155deg,#f5f0eb 0%,#ecddd4 100%);
+  position:relative; overflow:hidden;
+}
+.part-break-deco { position:absolute; inset:0; pointer-events:none; }
+.part-break-deco span { position:absolute; border-radius:50%; }
+.part-break-deco .pb1 { width:500px;height:500px;top:-100px;right:-80px;
+  background:radial-gradient(circle,rgba(210,160,180,.2) 0%,transparent 70%); }
+.part-break-deco .pb2 { width:350px;height:350px;bottom:-60px;left:-60px;
+  background:radial-gradient(circle,rgba(200,180,140,.18) 0%,transparent 70%); }
+.part-break-content {
+  position:relative; z-index:1; text-align:center; padding:60px 40px; max-width:560px;
+}
+.part-break-num {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:.85rem; letter-spacing:.3em; color:var(--rose);
+  margin-bottom:18px; text-transform:uppercase;
+}
+.part-break-title {
+  font-family:'Cormorant Garamond',serif; font-weight:400;
+  font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.1;
+  color:var(--ink); margin-bottom:20px;
+}
+.part-break-title em { font-style:italic; color:var(--rose); }
+.part-break-desc {
+  font-size:.85rem; line-height:1.85; color:var(--ink2); font-weight:300;
+  margin-bottom:44px; max-width:420px; margin-left:auto; margin-right:auto;
+}
+.part-break-dims {
+  display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:44px;
+}
+.part-dim-pill {
+  font-size:.6rem; letter-spacing:.24em; text-transform:uppercase;
+  padding:6px 16px; border:1px solid var(--rose-lt); border-radius:20px;
+  color:var(--rose); background:rgba(255,255,255,.6);
+}
+
+/* ── QUIZ LAYOUT ──────────────────────────── */
+#quiz { background:var(--bg); }
+.quiz-header {
+  padding:26px 52px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid #e8e0d8;
+}
+.quiz-logo {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1rem; color:var(--ink3); letter-spacing:.08em;
+}
+.progress-wrap { display:flex; align-items:center; gap:14px; }
+.progress-label { font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink3); }
+.progress-bar { width:140px; height:1.5px; background:#ddd4c8; border-radius:2px; overflow:hidden; }
+.progress-fill {
+  height:100%; background:linear-gradient(90deg,var(--rose-lt),var(--rose));
+  border-radius:2px; transition:width .5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── QUESTION AREA ────────────────────────── */
+.question-area {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start;
+  padding:40px 52px 60px;
+  transition:opacity .28s,transform .28s;
+}
+.dim-tag {
+  font-size:.6rem; letter-spacing:.38em; text-transform:uppercase;
+  color:var(--rose); margin-bottom:14px;
+  opacity:0; animation:fadeUp .5s forwards;
+}
+.q-num {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:.82rem; color:var(--ink3); margin-bottom:8px;
+  opacity:0; animation:fadeUp .5s .04s forwards;
+}
+.q-text {
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400;
+  font-size:clamp(1.38rem,2.5vw,1.9rem);
+  color:var(--ink); text-align:center; max-width:620px;
+  line-height:1.5; margin-bottom:38px;
+  opacity:0; animation:fadeUp .5s .1s forwards;
+}
+
+/* ── CHOICE CARDS ─────────────────────────── */
+.choices {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:16px; width:100%; max-width:860px;
+  opacity:0; animation:fadeUp .5s .16s forwards;
+}
+.choices.grid-4 { grid-template-columns:repeat(4,1fr); max-width:1000px; }
+
+.choice {
+  position:relative;
+  background:white; border:1.5px solid #e0d6cc; border-radius:5px;
+  cursor:pointer; overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:border-color .22s,box-shadow .22s,transform .18s;
+}
+.choice:hover {
+  border-color:var(--rose-lt);
+  box-shadow:0 4px 22px rgba(180,100,120,.1);
+  transform:translateY(-2px);
+}
+.choice.selected {
+  border-color:var(--rose);
+  box-shadow:0 6px 28px rgba(154,58,88,.14);
+}
+
+/* image */
+.choice-img {
+  width:100%; aspect-ratio:4/3;
+  overflow:hidden; flex-shrink:0; background:var(--card-h); position:relative;
+}
+.choice-img img {
+  width:100%; height:100%; object-fit:cover;
+  opacity:.88; transition:opacity .3s,transform .45s; display:block;
+}
+.choice:hover .choice-img img { opacity:1; transform:scale(1.04); }
+
+/* placeholder */
+.img-ph {
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:8px; color:var(--ink3);
+}
+.img-ph svg { opacity:.3; }
+.img-ph span { font-size:.56rem; letter-spacing:.2em; text-transform:uppercase; opacity:.4; }
+
+/* body */
+.choice-body { padding:18px 18px 20px; flex:1; }
+.choice-letter {
+  display:block; font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:.8rem; color:var(--ink3); margin-bottom:6px;
+}
+.choice-text {
+  font-family:'Cormorant Garamond',serif; font-size:1.05rem;
+  line-height:1.5; color:var(--ink); margin-bottom:6px;
+}
+.choice-sub {
+  font-size:.66rem; letter-spacing:.05em; line-height:1.55;
+  color:var(--ink3); font-family:'Jost',sans-serif; font-weight:300;
+}
+
+/* checkmark */
+.choice-check {
+  position:absolute; top:10px; right:10px;
+  width:20px; height:20px; border-radius:50%;
+  background:var(--rose); display:flex; align-items:center; justify-content:center;
+  opacity:0; transform:scale(.5); transition:opacity .2s,transform .2s; z-index:2;
+}
+.choice.selected .choice-check { opacity:1; transform:scale(1); }
+.choice-check svg { width:11px; height:11px; }
+
+/* ── NEXT BTN ─────────────────────────────── */
+.btn-next {
+  margin-top:36px; padding:14px 52px;
+  border:1.5px solid var(--rose); background:transparent;
+  font-family:'Jost',sans-serif; font-size:.68rem;
+  letter-spacing:.3em; text-transform:uppercase;
+  color:var(--rose); cursor:pointer;
+  transition:background .28s,color .28s,opacity .25s;
+  opacity:0; pointer-events:none;
+}
+.btn-next.visible { opacity:1; pointer-events:all; }
+.btn-next:hover { background:var(--rose); color:white; }
+
+/* ── RESULT ───────────────────────────────── */
+#result {
+  background:linear-gradient(155deg,#faf5f0 0%,#f0e4d8 55%,#e8d4c8 100%);
+  align-items:center; justify-content:center;
+  position:relative; overflow:hidden; padding:64px 40px;
+}
+.res-deco { position:absolute; inset:0; pointer-events:none; }
+.res-deco span { position:absolute; border-radius:50%; }
+.res-deco .r1 { width:500px;height:500px;top:-100px;right:-120px;
+  background:radial-gradient(circle,rgba(210,160,180,.25) 0%,transparent 70%); }
+.res-deco .r2 { width:360px;height:360px;bottom:-70px;left:-80px;
+  background:radial-gradient(circle,rgba(160,200,230,.2) 0%,transparent 70%); }
+
+.result-inner { position:relative; z-index:1; max-width:680px; text-align:center; }
+
+/* result flower image */
+.res-flower {
+  width:100%; max-width:480px; aspect-ratio:3/2;
+  margin:0 auto 32px;
+  overflow:hidden; border-radius:3px;
+  box-shadow:0 8px 40px rgba(100,60,60,.12);
+}
+.res-flower img {
+  width:100%; height:100%; object-fit:cover;
+  display:block;
+}
+
+.res-eyebrow { font-size:.6rem; letter-spacing:.46em; text-transform:uppercase; color:var(--rose); margin-bottom:14px; }
+.res-num { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.95rem; color:var(--ink3); margin-bottom:8px; letter-spacing:.1em; }
+.res-name { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(2.4rem,5vw,3.8rem); color:var(--ink); line-height:1.1; margin-bottom:18px; letter-spacing:.02em; }
+.res-name em { font-style:italic; color:var(--rose); }
+.res-tags { display:flex; justify-content:center; gap:8px; margin-bottom:26px; flex-wrap:wrap; }
+.res-tag { font-size:.6rem; letter-spacing:.26em; text-transform:uppercase; padding:5px 15px; border:1px solid; border-radius:20px; }
+.res-tag.tgold    { border-color:var(--gold-lt); color:var(--gold); background:#fdf6ec; }
+.res-tag.tpure    { border-color:var(--pure-bdr); color:var(--pure-ink); background:var(--pure-bg); }
+.res-tag.tlayered { border-color:var(--lay-bdr); color:var(--lay-ink); background:var(--lay-bg); }
+.res-divider { width:52px; height:1px; background:var(--rose-lt); margin:0 auto 24px; }
+.res-desc { font-family:'Cormorant Garamond',serif; font-size:1.12rem; line-height:1.85; color:var(--ink2); margin-bottom:32px; font-weight:300; }
+
+.res-practical {
+  background:white; border:1px solid #e8e0d8; border-radius:4px;
+  padding:20px 26px; margin-bottom:32px;
+}
+.res-practical-row {
+  display:flex; align-items:flex-start; gap:16px;
+  padding:11px 0; border-bottom:1px solid #f0e8e0;
+}
+.res-practical-row:last-child { border-bottom:none; padding-bottom:0; }
+.res-practical-row:first-child { padding-top:0; }
+.res-prac-label { font-size:.6rem; letter-spacing:.24em; text-transform:uppercase; color:var(--ink3); width:80px; flex-shrink:0; padding-top:2px; }
+.res-prac-val { font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--ink); line-height:1.4; }
+
+.res-formula { display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:38px; flex-wrap:wrap; }
+.fpill { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; padding:6px 16px; border-radius:2px; font-family:'Jost',sans-serif; }
+.fpill.en { background:#fdf6ec; color:var(--gold); border:1px solid var(--gold-lt); }
+.fpill.co { background:#fdf2f5; color:var(--rose); border:1px solid var(--rose-lt); }
+.fpill.pu { background:var(--pure-bg); color:var(--pure-ink); border:1px solid var(--pure-bdr); }
+.fpill.la { background:var(--lay-bg); color:var(--lay-ink); border:1px solid var(--lay-bdr); }
+.fx { color:var(--ink3); font-size:.7rem; }
+
+.btn-retry { padding:13px 40px; border:1.5px solid var(--ink3); background:transparent; font-family:'Jost',sans-serif; font-size:.66rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink3); cursor:pointer; transition:border-color .3s,color .3s; }
+.btn-retry:hover { border-color:var(--ink); color:var(--ink); }
+
+/* ── ANIMATIONS ───────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── RESPONSIVE ───────────────────────────── */
+@media (max-width:700px) {
+  .choices { grid-template-columns:1fr; }
+  .choices.grid-4 { grid-template-columns:1fr 1fr; }
+  .quiz-header { padding:18px 24px 16px; }
+  .question-area { padding:28px 20px 48px; }
+  .progress-bar { width:90px; }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<section id="intro" class="screen active">
+  <div class="intro-deco"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+  <div class="intro-content">
+    <p class="eyebrow-sm">The Flower Language System</p>
+    <h1 class="intro-title">Which soul<br>are you <em>in bloom?</em></h1>
+    <p class="intro-desc">
+      Eleven questions. Two choices each.<br>
+      No right answer — only the one that feels like yours.<br>
+      Trust your first instinct.
+    </p>
+    <button class="btn-primary" onclick="startQuiz()">Begin</button>
+    <p class="intro-note">11 questions &nbsp;·&nbsp; 4 min</p>
+  </div>
+</section>
+
+<!-- PART BREAK (shown between Q2 and Q3) -->
+<section id="part-break" class="screen">
+  <div class="part-break-deco"><span class="pb1"></span><span class="pb2"></span></div>
+  <div class="part-break-content">
+    <p class="part-break-num">Part Two</p>
+    <h2 class="part-break-title">The <em>Soul</em></h2>
+    <p class="part-break-desc">
+      Now we go deeper. Three dimensions, three questions each.<br>
+      Let instinct guide you.
+    </p>
+    <div class="part-break-dims">
+      <span class="part-dim-pill">I · Energy</span>
+      <span class="part-dim-pill">II · Core</span>
+      <span class="part-dim-pill">III · Texture</span>
+    </div>
+    <button class="btn-primary" onclick="continueSoul()">Continue →</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-logo">Flower Language</div>
+    <div class="progress-wrap">
+      <span class="progress-label" id="progress-label">1 of 11</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="question-area" id="question-area"></div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen">
+  <div class="res-deco"><span class="r1"></span><span class="r2"></span></div>
+  <div class="result-inner" id="result-inner"></div>
+</section>
+
+<script>
+// ══ DATA ═════════════════════════════════════════════
+
+const PRACTICAL_QS = [
+
+  // Q1 — Intention
+  {
+    type:'practical', key:'intention',
+    dimLabel:'Part One · Your Intention',
+    qNum:'01 / 11',
+    q:'What is your intention today?',
+    gridClass:'grid-4',
+    choices:[
+      { letter:'A', val:'decorate',
+        img:'q1a.jpg', imgAlt:'Flowers decorating a space',
+        text:'To decorate my space' },
+      { letter:'B', val:'gift',
+        img:'q1b.jpg', imgAlt:'A heartfelt gift bouquet',
+        text:'As a sincere gift' },
+      { letter:'C', val:'ritual',
+        img:'q1c.jpg', imgAlt:'Ritual and energy with flowers',
+        text:'Energy & Ritual' },
+      { letter:'D', val:'company',
+        img:'q1d.jpg', imgAlt:'Quiet flowers as silent company',
+        text:'Silent company' }
+    ]
+  },
+
+  // Q2 — Budget
+  {
+    type:'practical', key:'budget',
+    dimLabel:'Part One · Your Budget',
+    qNum:'02 / 11',
+    q:'What is your budget?',
+    gridClass:'grid-4',
+    choices:[
+      { letter:'A', val:'£5–£15',
+        img:'q2a.jpg', imgAlt:'A sweet small bouquet',
+        text:'£5 – £15', sub:'A Little Joy' },
+      { letter:'B', val:'£15–£30',
+        img:'q2b.jpg', imgAlt:'A thoughtful everyday bunch',
+        text:'£15 – £30', sub:'Daily Delight' },
+      { letter:'C', val:'£30–£50',
+        img:'q2c.jpg', imgAlt:'A beautiful special gesture',
+        text:'£30 – £50', sub:'Special Gesture' },
+      { letter:'D', val:'£50+',
+        img:'q2d.jpg', imgAlt:'A luxurious grand arrangement',
+        text:'£50+', sub:'Grand Statement' }
+    ]
+  }
+];
+
+const SOUL_QS = [
+
+  // ── ENERGY ────────────────────────────────
+  {
+    type:'soul', dim:'energy',
+    dimLabel:'Dimension I · Energy',
+    qNum:'03 / 11',
+    q:'Where does your intuition naturally guide you?',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'radiant',
+        img:'q3a.jpg', imgAlt:'To the center, bathed in light',
+        text:'To the center, bathed in light.' },
+      { letter:'B', val:'serene',
+        img:'q3b.jpg', imgAlt:'To a quiet, cozy corner',
+        text:'To a quiet, cozy corner.' }
+    ]
+  },
+  {
+    type:'soul', dim:'energy',
+    dimLabel:'Dimension I · Energy',
+    qNum:'04 / 11',
+    q:'Which position would make you feel most alive?',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'radiant',
+        img:'q4a.jpg', imgAlt:'Center stage, embracing the spotlight',
+        text:'Center stage, embracing the spotlight.' },
+      { letter:'B', val:'serene',
+        img:'q4b.jpg', imgAlt:'By the window, quietly observing',
+        text:'By the window, quietly observing.' }
+    ]
+  },
+  {
+    type:'soul', dim:'energy',
+    dimLabel:'Dimension I · Energy',
+    qNum:'05 / 11',
+    q:'Which weather resembles your soul?',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'radiant',
+        img:'q5a.jpg', imgAlt:'Midday Sun',
+        text:'Midday Sun' },
+      { letter:'B', val:'serene',
+        img:'q5b.jpg', imgAlt:'Moonlit Mist',
+        text:'Moonlit Mist' }
+    ]
+  },
+
+  // ── CORE ──────────────────────────────────
+  {
+    type:'soul', dim:'core',
+    dimLabel:'Dimension II · Core',
+    qNum:'06 / 11',
+    q:'In relationships, which state feels more comfortable?',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'devoted',
+        img:'q6a.jpg', imgAlt:'Deep roots, intertwined and steady',
+        text:'Deep roots, intertwined and steady.' },
+      { letter:'B', val:'fluid',
+        img:'q6b.jpg', imgAlt:'Free wings, flying side by side',
+        text:'Free wings, flying side by side.' }
+    ]
+  },
+  {
+    type:'soul', dim:'core',
+    dimLabel:'Dimension II · Core',
+    qNum:'07 / 11',
+    q:'Faced with life\'s storms, you become:',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'devoted',
+        img:'q7a.jpg', imgAlt:'I stand firm like a rock',
+        text:'I stand firm like a rock.' },
+      { letter:'B', val:'fluid',
+        img:'q7b.jpg', imgAlt:'I flow like water around it',
+        text:'I flow like water around it.' }
+    ]
+  },
+  {
+    type:'soul', dim:'core',
+    dimLabel:'Dimension II · Core',
+    qNum:'08 / 11',
+    q:'How do you approach your future?',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'devoted',
+        img:'q8a.jpg', imgAlt:'To Build',
+        text:'To Build' },
+      { letter:'B', val:'fluid',
+        img:'q8b.jpg', imgAlt:'To Explore',
+        text:'To Explore' }
+    ]
+  },
+
+  // ── TEXTURE ───────────────────────────────
+  {
+    type:'soul', dim:'texture',
+    dimLabel:'Dimension III · Texture',
+    qNum:'09 / 11',
+    q:'Which texture soothes you?',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'pure',
+        img:'q9a.jpg', imgAlt:'Cool, breathable white linen',
+        text:'Cool, breathable white linen.' },
+      { letter:'B', val:'layered',
+        img:'q9b.jpg', imgAlt:'Rich, heavy velvet and silk',
+        text:'Rich, heavy velvet and silk.' }
+    ]
+  },
+  {
+    type:'soul', dim:'texture',
+    dimLabel:'Dimension III · Texture',
+    qNum:'10 / 11',
+    q:'Which adornment speaks to your style?',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'pure',
+        img:'q10a.jpg', imgAlt:'Minimalist Grace',
+        text:'Minimalist Grace' },
+      { letter:'B', val:'layered',
+        img:'q10b.jpg', imgAlt:'Intricate Detail',
+        text:'Intricate Detail' }
+    ]
+  },
+  {
+    type:'soul', dim:'texture',
+    dimLabel:'Dimension III · Texture',
+    qNum:'11 / 11',
+    q:'If your life had a scent, it would be…',
+    gridClass:'',
+    choices:[
+      { letter:'A', val:'pure',
+        img:'q11a.jpg', imgAlt:'Fresh grass and clean air',
+        text:'Fresh grass and clean air.' },
+      { letter:'B', val:'layered',
+        img:'q11b.jpg', imgAlt:'Spices, old books, and wood',
+        text:'Spices, old books, and wood.' }
+    ]
+  }
+];
+
+// ── RESULTS ──────────────────────────────────────────
+const RESULTS = {
+  'radiant-devoted-pure':{
+    num:'01', name:'The Golden Soul',
+    en:'Radiant', co:'Devoted', tx:'Pure',
+    img:'r1.jpg',
+    desc:'Optimism in bloom. You are the sun\'s reflection on earth, who brings warmth to others and enlightens the room when you enter. A source of unyielding joy and laughter with a spirit rooted in loyalty and an energy that transcends the ordinary.'
+  },
+  'radiant-fluid-layered':{
+    num:'02', name:'The Timeless Muse',
+    en:'Radiant', co:'Fluid', tx:'Layered',
+    img:'r2.jpg',
+    desc:'A study in layers. Much like the rose, your spirit is a tapestry of shifting hues, from the deep pulse of desire to the luminous clarity of innocence. You are the definitive classic: a presence defined by an unwavering confidence and a passion that remains.'
+  },
+  'serene-fluid-pure':{
+    num:'03', name:'The Spirit of the Wind',
+    en:'Serene', co:'Fluid', tx:'Pure',
+    img:'r3.jpg',
+    desc:'A master of the quietude. Like the lavender fields at dusk, your spirit is a sanctuary of peace and profound simplicity. With a heart as open as the breeze, you walk through the world with calmness and serenity.'
+  },
+  'serene-devoted-pure':{
+    num:'04', name:'The Sovereign Heart',
+    en:'Serene', co:'Devoted', tx:'Pure',
+    img:'r4.jpg',
+    desc:'Shaped by effortless, white-silk elegance, you carry an innate purity grounded by a heart of unwavering devotion. To know you is to be sheltered by your nurturing spirit.'
+  },
+  'radiant-devoted-layered':{
+    num:'05', name:'The Heart in Bloom',
+    en:'Radiant', co:'Devoted', tx:'Layered',
+    img:'r5.jpg',
+    desc:'For the heart that treasures the profound, you possess a romantic elegance rooted in deep connection and the quiet celebration of joy. Your presence is a gift of radiant kindness, grounded by a fierce desire to protect the joy of those you hold dear. Truly, a spirit in full.'
+  },
+  'radiant-fluid-pure':{
+    num:'06', name:'The Dancing Light',
+    en:'Radiant', co:'Fluid', tx:'Pure',
+    img:'r6.jpg',
+    desc:'For the spirit that dances with the light. You possess a rare, weightless charm and a buoyant warmth refined into a sophisticated glow. Resilient yet gentle, you adapt to every season with a cheerful poise, offering a presence that is as comforting as the first breath of a spring morning.'
+  },
+  'serene-devoted-layered':{
+    num:'07', name:'The Quiet Architect',
+    en:'Serene', co:'Devoted', tx:'Layered',
+    img:'r7.jpg',
+    desc:'You move through the world with a thoughtful, exotic elegance, standing strong in your own unique light. While your spirit is sensitive to every shift in the air, your roots are grounded in a quiet power, thriving beautifully in a world of stability and harmony.'
+  },
+  'serene-fluid-layered':{
+    num:'08', name:'The Eternal Spring',
+    en:'Serene', co:'Fluid', tx:'Layered',
+    img:'r8.jpg',
+    desc:'The spirit that remains forever young at heart. You carry the warmth of a thousand spring afternoons with a heart rooted in curiosity and a spirit that radiates a pure, infectious charm. You are the breath of fresh air that reminds us all of life\'s inherent beauty.'
+  }
+};
+
+const INTENTION_LABELS = {
+  decorate:'To decorate my space',
+  gift:'As a sincere gift',
+  ritual:'Energy & Ritual',
+  company:'Silent company'
+};
+
+// ══ STATE ═════════════════════════════════════════════
+let phase     = 'practical'; // 'practical' | 'soul'
+let pIdx      = 0;            // index within current phase questions
+let answers   = {};           // { energy:[], core:[], texture:[] }
+let practical = {};           // { intention, budget }
+let selected  = null;
+const TOTAL   = 11;
+let globalQ   = 0;            // 0-based global question counter
+
+// ══ HELPERS ═══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function ph() {
+  return `<div class="img-ph">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+      <circle cx="15" cy="15" r="8" stroke="#b0a090" stroke-width="1"/>
+      <circle cx="15" cy="15" r="3.5" stroke="#b0a090" stroke-width="1"/>
+      <line x1="15" y1="4" x2="15" y2="8" stroke="#b0a090" stroke-width="1"/>
+      <line x1="15" y1="22" x2="15" y2="26" stroke="#b0a090" stroke-width="1"/>
+      <line x1="4" y1="15" x2="8" y2="15" stroke="#b0a090" stroke-width="1"/>
+      <line x1="22" y1="15" x2="26" y2="15" stroke="#b0a090" stroke-width="1"/>
+    </svg>
+    <span>Image</span>
+  </div>`;
+}
+
+// ══ FLOW ══════════════════════════════════════════════
+function startQuiz() {
+  phase = 'practical'; pIdx = 0; globalQ = 0;
+  answers = {}; practical = {}; selected = null;
+  showScreen('quiz');
+  renderQ(PRACTICAL_QS[0], 0);
+}
+
+function continueSoul() {
+  phase = 'soul'; pIdx = 0;
+  showScreen('quiz');
+  renderQ(SOUL_QS[0], 2);
+}
+
+function renderQ(q, gIdx) {
+  selected = null;
+  globalQ  = gIdx;
+
+  const pct = (gIdx / TOTAL) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = (gIdx + 1) + ' of ' + TOTAL;
+
+  const area = document.getElementById('question-area');
+  area.style.opacity   = '1';
+  area.style.transform = 'translateY(0)';
+  area.innerHTML = '';
+
+  if (q.dimLabel) area.appendChild(el('div','dim-tag', q.dimLabel));
+  area.appendChild(el('div','q-num', q.qNum));
+  area.appendChild(el('div','q-text', q.q));
+
+  // choices grid
+  const grid = document.createElement('div');
+  grid.className = 'choices' + (q.gridClass ? ' ' + q.gridClass : '');
+
+  q.choices.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'choice';
+    card.dataset.val = c.val;
+
+    // checkmark
+    const chk = document.createElement('div');
+    chk.className = 'choice-check';
+    chk.innerHTML = `<svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    card.appendChild(chk);
+
+    // image
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'choice-img';
+    if (c.img) {
+      const img = document.createElement('img');
+      img.src = c.img; img.alt = c.imgAlt || ''; img.loading = 'lazy';
+      imgWrap.appendChild(img);
+    } else {
+      imgWrap.innerHTML = ph();
+    }
+    card.appendChild(imgWrap);
+
+    // body
+    const body = document.createElement('div');
+    body.className = 'choice-body';
+    body.innerHTML = `<span class="choice-letter">${c.letter}</span>
+      <div class="choice-text">${c.text}</div>
+      ${c.sub ? `<div class="choice-sub">${c.sub}</div>` : ''}`;
+    card.appendChild(body);
+
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.choice').forEach(x => x.classList.remove('selected'));
+      card.classList.add('selected');
+      selected = c.val;
+      const btn = document.getElementById('btn-next');
+      if (btn) btn.classList.add('visible');
+    });
+
+    grid.appendChild(card);
+  });
+
+  area.appendChild(grid);
+
+  // next button
+  const btn = document.createElement('button');
+  btn.className = 'btn-next';
+  btn.id = 'btn-next';
+  btn.textContent = gIdx < TOTAL - 1 ? 'Continue →' : 'Reveal my type →';
+  btn.addEventListener('click', onNext);
+  area.appendChild(btn);
+}
+
+function onNext() {
+  if (!selected) return;
+
+  // fade out
+  const area = document.getElementById('question-area');
+  area.style.transition = 'opacity .28s, transform .28s';
+  area.style.opacity    = '0';
+  area.style.transform  = 'translateY(10px)';
+
+  setTimeout(() => {
+    area.style.transition = '';
+    advance();
+  }, 280);
+}
+
+function advance() {
+  if (phase === 'practical') {
+    practical[PRACTICAL_QS[pIdx].key] = selected;
+    pIdx++;
+    if (pIdx >= PRACTICAL_QS.length) {
+      // show part-break screen
+      showScreen('part-break');
+    } else {
+      showScreen('quiz');
+      renderQ(PRACTICAL_QS[pIdx], pIdx);
+    }
+  } else {
+    const q = SOUL_QS[pIdx];
+    if (!answers[q.dim]) answers[q.dim] = [];
+    answers[q.dim].push(selected);
+    pIdx++;
+    if (pIdx >= SOUL_QS.length) {
+      buildResult();
+    } else {
+      showScreen('quiz');
+      renderQ(SOUL_QS[pIdx], 2 + pIdx);
+    }
+  }
+}
+
+// ══ TALLY & RESULT ════════════════════════════════════
+function tally(dim) {
+  const v = answers[dim] || [];
+  const c = {};
+  v.forEach(x => { c[x] = (c[x]||0)+1; });
+  return Object.entries(c).sort((a,b) => b[1]-a[1])[0][0];
+}
+
+function buildResult() {
+  document.getElementById('progress-fill').style.width = '100%';
+
+  const energy  = tally('energy');
+  const core    = tally('core');
+  const texture = tally('texture');
+  const r       = RESULTS[`${energy}-${core}-${texture}`];
+  const txClass = texture === 'pure' ? 'pu' : 'la';
+  const txTag   = texture === 'pure' ? 'tpure' : 'tlayered';
+
+  document.getElementById('result-inner').innerHTML = `
+    <p class="res-eyebrow">Your Flower Language Type</p>
+    <p class="res-num">${r.num}</p>
+    <h2 class="res-name">${r.name.replace(/^(The )(.+)$/,'$1<em>$2</em>')}</h2>
+    <div class="res-tags">
+      <span class="res-tag tgold">${r.en}</span>
+      <span class="res-tag tgold">${r.co}</span>
+      <span class="res-tag ${txTag}">${r.tx}</span>
+    </div>
+    <div class="res-divider"></div>
+    <div class="res-flower"><img src="${r.img}" alt="${r.name}"></div>
+    <p class="res-desc">${r.desc}</p>
+    <div class="res-practical">
+      <div class="res-practical-row">
+        <span class="res-prac-label">Intention</span>
+        <span class="res-prac-val">${INTENTION_LABELS[practical.intention] || '—'}</span>
+      </div>
+      <div class="res-practical-row">
+        <span class="res-prac-label">Budget</span>
+        <span class="res-prac-val">${practical.budget || '—'}</span>
+      </div>
+    </div>
+    <div class="res-formula">
+      <span class="fpill en">${r.en}</span>
+      <span class="fx">×</span>
+      <span class="fpill co">${r.co}</span>
+      <span class="fx">×</span>
+      <span class="fpill ${txClass}">${r.tx}</span>
+    </div>
+    <button class="btn-retry" onclick="retake()">Retake the quiz</button>
+  `;
+
+  showScreen('result');
+}
+
+function retake() {
+  phase='practical'; pIdx=0; globalQ=0;
+  answers={}; practical={}; selected=null;
+  document.getElementById('progress-fill').style.width='0%';
+  showScreen('intro');
+}
+</script>
+</body>
+</html>
